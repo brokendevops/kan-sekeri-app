@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('CSV ile İçe Aktar') }}
+            {{ __('İçe Aktar (CSV / Excel / PDF)') }}
         </h2>
     </x-slot>
 
@@ -12,8 +12,10 @@
                     
                     <h3 class="text-lg font-medium mb-4">Cihazdan Veri Yükle</h3>
                     <p class="mb-4 text-gray-600">
-                        Glükometre cihazınızdan aldığınız CSV dosyasını sisteme yükleyerek tüm geçmiş ölçümlerinizi tek seferde ekleyebilirsiniz.
-                        Desteklenen format (sütun başlıkları olmadan): <code>measured_at (Y-m-d H:i:s), level (mg/dL), type (Açlık/Tokluk/Gece), notes</code>.
+                        Glükometre cihazınızdan aldığınız rapor dosyasını sisteme yükleyerek tüm geçmiş ölçümlerinizi tek seferde ekleyebilirsiniz.
+                        Desteklenen formatlar: <strong>CSV, Excel (.xls, .xlsx) ve PDF</strong>.
+                        <br><br>
+                        <em>Not: İçerikteki veriler şu sırada olmalıdır: <code>measured_at (Y-m-d H:i:s), level (mg/dL), type (Açlık/Tokluk/Gece), notes</code></em>
                     </p>
 
                     @if (session('success'))
@@ -38,9 +40,9 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
                                     </svg>
                                     <p class="mb-2 text-sm text-gray-600"><span class="font-semibold text-blue-600">Yüklemek için tıklayın</span> veya sürükleyip bırakın</p>
-                                    <p class="text-xs text-gray-500">Sadece .csv uzantılı dosyalar</p>
+                                    <p class="text-xs text-gray-500">CSV, XLS, XLSX veya PDF uzantılı dosyalar</p>
                                 </div>
-                                <input id="dropzone-file" type="file" name="csv_file" class="hidden" accept=".csv" required onchange="document.getElementById('filename-display').innerText = this.files[0].name" />
+                                <input id="dropzone-file" type="file" name="import_file" class="hidden" accept=".csv, .xls, .xlsx, .pdf, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel, application/pdf" required onchange="document.getElementById('filename-display').innerText = this.files[0].name" />
                             </label>
                         </div> 
                         

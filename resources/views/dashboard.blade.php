@@ -10,7 +10,70 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            
+
+            <!-- Tarih Filtre Çubuğu -->
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-4 flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-medium text-gray-600 mr-2">Dönem:</span>
+                    @foreach(['today' => 'Bugün', '7days' => 'Son 7 Gün', '30days' => 'Son 30 Gün', '90days' => 'Son 90 Gün', 'all' => 'Tümü'] as $key => $label)
+                        <a href="{{ route('dashboard', ['filter' => $key]) }}"
+                           class="px-3 py-1.5 rounded-full text-sm font-medium transition
+                               {{ $filter === $key
+                                   ? 'bg-blue-600 text-white shadow'
+                                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">
+                            {{ $label }}
+                        </a>
+                    @endforeach
+
+                    <!-- Özel Tarih Aralığı -->
+                    <form method="GET" action="{{ route('dashboard') }}" class="flex items-center gap-2 ml-auto">
+                        <input type="hidden" name="filter" value="custom">
+                        <input type="date" name="date_from" value="{{ $dateFrom }}"
+                               class="text-sm border border-gray-300 rounded-md px-2 py-1.5 focus:ring-blue-500 focus:border-blue-500">
+                        <span class="text-gray-400 text-sm">→</span>
+                        <input type="date" name="date_to" value="{{ $dateTo }}"
+                               class="text-sm border border-gray-300 rounded-md px-2 py-1.5 focus:ring-blue-500 focus:border-blue-500">
+                        <button type="submit" class="px-3 py-1.5 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition">Uygula</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- İstatistik Kartları -->
+            @if($totalCount > 0)
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <!-- Tahmini A1C -->
+                <div class="md:col-span-1 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-xl p-4 text-white shadow-md flex flex-col justify-between">
+                    <div class="text-xs font-semibold uppercase tracking-wide opacity-80">Tahmini A1C</div>
+                    <div class="text-3xl font-bold mt-1">{{ $estimatedA1c ?? '—' }}<span class="text-base font-normal opacity-80">%</span></div>
+                    <div class="text-xs opacity-70 mt-1">Son {{ $totalCount }} ölçüm ortalamasına göre*</div>
+                </div>
+                <!-- Ortalama -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-blue-800 shadow-sm flex flex-col justify-between">
+                    <div class="text-xs font-semibold uppercase tracking-wide opacity-70">Ortalama</div>
+                    <div class="text-2xl font-bold mt-1">{{ $avgGlucose ? round($avgGlucose) : '—' }}</div>
+                    <div class="text-xs opacity-60">mg/dL</div>
+                </div>
+                <!-- En Yüksek -->
+                <div class="bg-red-50 border border-red-200 rounded-xl p-4 text-red-800 shadow-sm flex flex-col justify-between">
+                    <div class="text-xs font-semibold uppercase tracking-wide opacity-70">En Yüksek</div>
+                    <div class="text-2xl font-bold mt-1">{{ $maxGlucose ?? '—' }}</div>
+                    <div class="text-xs opacity-60">mg/dL</div>
+                </div>
+                <!-- En Düşük -->
+                <div class="bg-green-50 border border-green-200 rounded-xl p-4 text-green-800 shadow-sm flex flex-col justify-between">
+                    <div class="text-xs font-semibold uppercase tracking-wide opacity-70">En Düşük</div>
+                    <div class="text-2xl font-bold mt-1">{{ $minGlucose ?? '—' }}</div>
+                    <div class="text-xs opacity-60">mg/dL</div>
+                </div>
+                <!-- Ölçüm Sayısı -->
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 text-gray-700 shadow-sm flex flex-col justify-between">
+                    <div class="text-xs font-semibold uppercase tracking-wide opacity-70">Ölçüm</div>
+                    <div class="text-2xl font-bold mt-1">{{ $totalCount }}</div>
+                    <div class="text-xs opacity-60">kayıt</div>
+                </div>
+            </div>
+            @endif
+
             <!-- Kan Şekeri Trend Grafiği -->
             @if(isset($chartData) && $chartData->isNotEmpty())
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">

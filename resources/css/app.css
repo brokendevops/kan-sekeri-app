@@ -1,3 +1,42 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ── Dark Mode Global Overrides ── */
+@layer utilities {
+    /* Kartlar */
+    .dark .bg-white { background-color: rgb(31 41 55); }      /* gray-800 */
+    .dark .bg-gray-50 { background-color: rgb(17 24 39); }    /* gray-900 */
+
+    /* Metin */
+    .dark .text-gray-900 { color: rgb(243 244 246); }         /* gray-100 */
+    .dark .text-gray-800 { color: rgb(229 231 235); }         /* gray-200 */
+    .dark .text-gray-700 { color: rgb(209 213 219); }         /* gray-300 */
+    .dark .text-gray-600 { color: rgb(156 163 175); }         /* gray-400 */
+    .dark .text-gray-500 { color: rgb(107 114 128); }
+
+    /* Kenarlıklar */
+    .dark .border-gray-200 { border-color: rgb(55 65 81); }   /* gray-700 */
+    .dark .border-gray-300 { border-color: rgb(75 85 99); }   /* gray-600 */
+    .dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(55 65 81); }
+
+    /* Tablo */
+    .dark tbody.bg-white { background-color: rgb(31 41 55); }
+    .dark thead.bg-gray-50 { background-color: rgb(17 24 39); }
+    .dark tr:hover.dark\:hover\:bg-gray-50 { background-color: rgb(55 65 81); }
+
+    /* Input */
+    .dark input[type="text"],
+    .dark input[type="email"],
+    .dark input[type="password"],
+    .dark input[type="number"],
+    .dark input[type="datetime-local"],
+    .dark input[type="date"] {
+        background-color: rgb(55 65 81);
+        color: rgb(243 244 246);
+        border-color: rgb(75 85 99);
+    }
+
+    /* Gölge */
+    .dark .shadow-sm { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4); }
+}
